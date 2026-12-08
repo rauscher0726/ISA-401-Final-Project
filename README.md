@@ -30,7 +30,7 @@ Never commit API keys. Keep them in a .Renviron file in this folder (already in 
 | Member | What I built | Portfolio project entry |
 |---|---|---|
 | [First Last] | [for example: the API pulls and the merge] | [https://USERNAME.github.io/portfolio/#...] |
-| [First Last] | [ ] | [ ] |
+| Evan Ticar | [Web scraping  ] | [ ] |
 | [First Last] | [ ] | [ ] |
 
 Each member adds this project to their own portfolio site, in their own words, with a link
