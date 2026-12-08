@@ -14,15 +14,15 @@ win_totals <- read_csv("../data/processed/win_totals_clean.csv", show_col_types 
 
 ## Keys
 
-`team` + `season`. The LLM had to pick team names from ESPN’s own 32
-names, so the names match by construction; no fuzzy matching is needed.
-Expected relationship: one-to-one, 96 rows (32 teams × 2022–2024).
+`team` + `season`. Since the LLM had to use ESPN’s 32 team names, the
+names already match and no fuzzy matching is needed. It should be
+one-to-one: 96 rows (32 teams × 3 seasons).
 
 ## Join
 
-The records table is the spine, so every team-season stays in the final
-data even if a travel value or win total were missing (it would show as
-`NA`, not be dropped).
+I start from the records table, so every team-season stays in the final
+data even if a travel number or win total were missing (it would show up
+as `NA` instead of getting dropped).
 
 ``` r
 final <- standings |>
@@ -84,10 +84,10 @@ final |> group_by(season) |>
 
 ## Save the final dataset
 
-One row = **one NFL team in one regular season (2022–2024)**: record,
-home/road splits, projected travel miles and time zones, the
-late-preseason win total, and wins vs. Vegas, with the source article
-and the evidence quote kept for every LLM value.
+One row = one NFL team in one regular season (2022–2024): record, home
+and road splits, projected miles and time zones, the preseason win
+total, and wins vs. Vegas. Every LLM value keeps its source article and
+evidence quote.
 
 ``` r
 write_csv(final, "../data/processed/nfl_team_season_final.csv")
@@ -97,8 +97,8 @@ c(rows = nrow(final), cols = ncol(final))
     ## rows cols 
     ##   96   49
 
-A slimmer copy with readable column names for Tableau (no long text
-columns):
+Below is a slimmer copy with readable column names for Tableau (no long
+text columns):
 
 ``` r
 tableau <- final |>

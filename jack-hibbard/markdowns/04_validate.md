@@ -2,8 +2,7 @@
 ================
 
 - [How the LLM output is checked](#how-the-llm-output-is-checked)
-  - [Rule-based parse (independent of the
-    LLM)](#rule-based-parse-independent-of-the-llm)
+  - [Rule-based parse (no LLM)](#rule-based-parse-no-llm)
   - [Second outlets](#second-outlets)
 - [Validation rules](#validation-rules)
 - [Validation table](#validation-table)
@@ -24,26 +23,26 @@ articles   <- read_rds("../data/raw/articles_text.rds") |> select(article_id, da
 
 ## How the LLM output is checked
 
-An LLM can misread a number or invent one, so every extracted value is
-checked:
+An LLM can misread a number or make one up, so every value it pulled
+gets checked four ways:
 
-1.  **Against its own article:** the number must appear in the article
-    text, and the evidence quote the model gave must appear word for
-    word and contain that number.
-2.  **Against a rule-based parse:** each article uses a fixed layout, so
-    a regular expression (or, for one slideshow, the slide order) can
-    also read the numbers. That parse is brittle (it only works because
-    we know each layout), but it does not use the LLM. If both agree on
-    every team, the extraction is right.
-3.  **Against a second outlet:** every season has a second article. A
-    different value there is a disagreement *between sources*, not an
-    LLM error; we keep the primary value, flag it, and test whether it
+1.  Against its own article: the number has to appear in the article,
+    and the evidence quote has to appear word for word and contain that
+    number.
+2.  Against a rule-based parse: each article has a fixed layout, so a
+    regular expression (or, for one slideshow, the slide order) can read
+    the same numbers without the LLM. It’s brittle, since it only works
+    because I wrote one for each layout, but if both agree on every
+    team, the extraction is right.
+3.  Against a second outlet: every season has a second article. If it
+    says something different, that’s the sources disagreeing, not an LLM
+    mistake. I keep the primary value, flag it, and check whether it
     changes the answer.
-4.  **Plausibility:** miles and time zones in a possible range; win
-    totals between 2.5 and 13.5; the 32 win totals of a season should
-    add up to about the 272 games played (265–280).
+4.  Does it make sense: miles and time zones in a possible range, win
+    totals between 2.5 and 13.5, and a season’s 32 win totals adding up
+    to about the 272 games played (265–280).
 
-### Rule-based parse (independent of the LLM)
+### Rule-based parse (no LLM)
 
 ``` r
 names32  <- sort(unique(standings$team))                     # alphabetical = slideshow order
@@ -299,12 +298,12 @@ write_csv(bind_rows(
 
 ## Planted-error test
 
-A check that never fires might simply not work. To show the LLM checks
-above catch real mistakes, we plant six kinds of error in a **copy** of
-the LLM output, re-run the checks, and see which rules fire. The real
-data and the validation table above are not changed.
+A check that never goes off might just be broken. To show these checks
+actually catch mistakes, I plant six kinds of errors in a copy of the
+LLM output, run the checks again, and see which rules go off. The real
+data and the validation table above don’t change.
 
-`llm_checks()` repeats the LLM rules from the validation table on any
+`llm_checks()` runs the same LLM rules from the validation table on any
 version of the LLM output and counts the rows that break each one.
 
 ``` r
@@ -418,14 +417,14 @@ c(planted = nrow(planted_results), caught = sum(planted_results$caught))
 
 Two questions, same 96 team-seasons:
 
-- **Raw:** do teams that travel more have worse records? (mixes travel
-  with team quality)
-- **Against expectations:** do teams that travel more fall short of
-  their preseason win total? `wins_vs_vegas` = wins (scaled to 17 games,
-  ties = half) minus the win total.
+- Raw: do teams that travel more have worse records? (This mixes travel
+  with team quality.)
+- Against expectations: do teams that travel more fall short of their
+  preseason win total? `wins_vs_vegas` = wins (scaled to 17 games, ties
+  count as half) minus the win total.
 
-Miles are compared **within each season** (z-score: 0 = that season’s
-average team), so the three seasons can be pooled.
+Miles are compared within each season (z-score, where 0 = that season’s
+average team), so all three seasons can be pooled.
 
 ``` r
 c(team_seasons = nrow(final), with_miles = sum(final$has_travel), with_win_total = sum(final$has_win_total))
@@ -548,7 +547,7 @@ final |>
   theme_minimal()
 ```
 
-![](md-figures/04_validate/charts-1.png)
+![](../figures/04-charts-1.png)<!-- -->
 
 ``` r
 final |>
@@ -560,4 +559,4 @@ final |>
   theme_minimal()
 ```
 
-![](md-figures/04_validate/charts-2.png)
+![](../figures/04-charts-2.png)<!-- -->

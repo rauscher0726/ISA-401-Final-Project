@@ -2,8 +2,8 @@
 ================
 
 - [Read the raw data](#read-the-raw-data)
-- [Records (stand-in for Andrew’s API
-  source)](#records-stand-in-for-andrews-api-source)
+- [Records (placeholder for Andrew’s API
+  source)](#records-placeholder-for-andrews-api-source)
 - [LLM extractions](#llm-extractions)
   - [Travel](#travel)
   - [Win totals](#win-totals)
@@ -23,15 +23,15 @@ travel_raw <- read_llm("../data/raw/llm_travel_extracted.csv")
 wt_raw     <- read_llm("../data/raw/llm_win_totals_extracted.csv")
 ```
 
-## Records (stand-in for Andrew’s API source)
+## Records (placeholder for Andrew’s API source)
 
-Home and road records arrive as text (`"5-4"`, or `"5-3-1"` with a tie).
-Split them into numbers and compute win percentages, counting a tie as
-half a win (the NFL’s own rule).
+Home and road records come in as text, like `"5-4"` or `"5-3-1"` with a
+tie, so I split them into numbers and compute win percentages. A tie
+counts as half a win, same as the NFL does it.
 
-Note: in 2022 the Bills–Bengals game (Week 17) was cancelled after Damar
-Hamlin’s cardiac arrest, so those two teams played **16** games. Win %
-handles that; so does the “wins vs. Vegas” measure in `03`.
+In 2022 the Bills–Bengals game in Week 17 was cancelled after Damar
+Hamlin’s cardiac arrest, so those two teams only played 16 games. Win
+percentage handles that, and so does the wins-vs-Vegas number in `03`.
 
 ``` r
 split_record <- function(x, prefix) {
@@ -82,14 +82,14 @@ glimpse(standings)
 
 ## LLM extractions
 
-The schema already forced valid team names and numeric types. Here we
-attach each row’s article details and keep, for each dataset:
+The schema already made sure the team names and numbers are valid. Here
+I add each row’s article details and save two tables per dataset:
 
-- an **all-articles** table (every row from every article; used to audit
-  the LLM in `04`), and
-- a **primary-only** table (one row per team-season; the values we
-  analyze), with the secondary article’s value attached as `alt_*` and a
-  `*_disputed` flag where they differ.
+- all articles: every row from every article, used to check the LLM in
+  `04`
+- primary only: one row per team per season, the values I actually
+  analyze. The second outlet’s number is attached in the `alt_*`
+  columns, with a `*_disputed` flag when the two don’t match.
 
 ``` r
 # A team listed twice by one article can't be merged one-to-one. Stop here with a clear
@@ -111,9 +111,9 @@ with_article <- \(df) df |>
 
 ### Travel
 
-Miles differ by season (more international games in later years), so we
-also add each team’s **within-season rank and z-score**. That lets
-2022–2024 be pooled fairly.
+Total miles change from season to season (there are more international
+games lately), so I also add each team’s rank and z-score within its
+season. That way 2022–2024 can be compared together.
 
 ``` r
 travel_all <- travel_raw |> with_article() |>
@@ -153,9 +153,9 @@ travel |> group_by(season) |>
 
 ### Win totals
 
-Two outlets’ lines can differ by a half or a full win (different
-sportsbook, different day), so `wt_disputed` only flags gaps **larger
-than one win**; smaller gaps are normal market noise.
+Two outlets’ lines can be a half or a full win apart (different
+sportsbook, different day), so `wt_disputed` only flags gaps bigger than
+one win. Smaller gaps are normal.
 
 ``` r
 wt_all <- wt_raw |> with_article() |>

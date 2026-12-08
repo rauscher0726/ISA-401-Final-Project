@@ -1,44 +1,43 @@
-01 Acquire (Jack’s LLM section)
+01 Acquire
 ================
 
-- [Source 1: News articles (web scraping, text
-  only)](#source-1-news-articles-web-scraping-text-only)
-- [Source 2: Team records by season (API, ESPN) — STAND-IN for
-  Andrew](#source-2-team-records-by-season-api-espn--stand-in-for-andrew)
-- [Source 3: LLM extraction — JACK](#source-3-llm-extraction--jack)
+- [Source 1: News articles (web
+  scraping)](#source-1-news-articles-web-scraping)
+- [Source 2: Team records (ESPN API, placeholder for Andrew’s
+  part)](#source-2-team-records-espn-api-placeholder-for-andrews-part)
+- [Source 3: LLM extraction](#source-3-llm-extraction)
 - [Save the raw data](#save-the-raw-data)
 
-> **Scope.** Team umbrella: *does travel affect NFL teams’ records?*
-> Seasons **2022–2024**. **Jack’s question:** do the teams that travel
-> the most fall short of what Las Vegas expected them to win? Raw
-> records mix up travel with team quality (the West Coast teams that fly
-> the most are often good teams). Comparing each team to its **preseason
-> win total** takes team quality out, because the betting market already
-> priced it in.
->
-> Jack’s part = **LLM extraction** of two things from news articles:
-> projected travel miles and preseason win totals. Records come from
-> ESPN’s API (a **stand-in for Andrew’s API piece**).
+Our team is looking at whether travel affects NFL teams’ records in
+2022–2024. My question is whether the teams that travel the most fall
+short of what Vegas expected them to win. Raw records mix travel up with
+how good a team is, since a lot of the teams that fly the most are good
+West Coast teams. A preseason win total already accounts for team
+quality, so comparing wins to it gets closer to the effect of travel
+itself.
 
-## Source 1: News articles (web scraping, text only)
+I use an LLM to pull two things out of news articles: each team’s
+projected travel miles and its preseason win total. Team records come
+from ESPN’s API, which is a placeholder until we swap in Andrew’s API
+code.
 
-Two kinds of article, each republished by outlets in their own layout
-(photo-gallery captions, “Team, miles” lists, tables, team-by-team
-betting write-ups). We collect the text and let the LLM turn it into
-rows.
+## Source 1: News articles (web scraping)
 
-- **Travel:** each May, Bill Speros (Boston Herald, now Bookies.com)
-  projects every team’s regular-season travel: straight-line air miles
-  between stadiums and time-zone changes.
-- **Win totals:** sportsbooks post an over/under on each team’s wins. We
-  use **late-preseason lines (late Aug / early Sep)**, the market’s last
-  expectation before kickoff.
+There are two kinds of article, and every outlet lays them out
+differently (photo galleries, lists, tables, team-by-team betting
+previews). I scrape the text and let the LLM turn it into rows.
 
-Each season has a **primary** article (all 32 teams; the value we use)
-and a **secondary** article (another outlet’s copy or another book’s
-line; never merged, only used to check the primary in `04`).
+- Travel: every May, Bill Speros (Boston Herald, now Bookies.com)
+  projects each team’s regular-season travel: straight-line miles
+  between stadiums and time zones crossed.
+- Win totals: sportsbooks post an over/under on each team’s wins. I use
+  lines from late August or early September, the last ones before the
+  season starts.
 
-What one row is: **one article.**
+Each season has a primary article, which is the one I use, and a second
+outlet that I only use to double-check it in `04`.
+
+One row = one article.
 
 ``` r
 articles <- tribble(
@@ -87,15 +86,15 @@ articles |> select(article_id, dataset, role, outlet, n_chars)
     ## # A tibble: 12 × 5
     ##    article_id    dataset   role      outlet                              n_chars
     ##    <chr>         <chr>     <chr>     <chr>                                 <int>
-    ##  1 2022_yahoofin travel    primary   Yahoo (C. Popejoy)                     5557
+    ##  1 2022_yahoofin travel    primary   Yahoo (C. Popejoy)                     5550
     ##  2 2022_listwire travel    secondary Yahoo (List Wire)                      7339
     ##  3 2023_yahoo    travel    primary   Yahoo Sports                           4299
     ##  4 2023_49erswz  travel    secondary 49ers Webzone                          5726
     ##  5 2024_cbs      travel    primary   CBS Sports                             3541
-    ##  6 2024_br       travel    secondary Bleacher Report                        4712
+    ##  6 2024_br       travel    secondary Bleacher Report                        4710
     ##  7 2022_wt_yahoo win_total primary   Yahoo Sports (Tipico, 8/28)           16283
     ##  8 2022_wt_si    win_total secondary Sports Illustrated (9/2)              19059
-    ##  9 2023_wt_br    win_total primary   Bleacher Report (DraftKings, 9/4)     45797
+    ##  9 2023_wt_br    win_total primary   Bleacher Report (DraftKings, 9/4)     45795
     ## 10 2023_wt_fox   win_total secondary Fox Sports (9/4)                      32173
     ## 11 2024_wt_sbd   win_total primary   SportsBettingDime (DraftKings, 8/3…    9472
     ## 12 2024_wt_fox   win_total secondary Fox Sports (8/22)                     24106
@@ -104,13 +103,13 @@ articles |> select(article_id, dataset, role, outlet, n_chars)
 stopifnot(all(articles$n_chars > 1000))   # a blocked or empty page fails loudly here
 ```
 
-## Source 2: Team records by season (API, ESPN) — STAND-IN for Andrew
+## Source 2: Team records (ESPN API, placeholder for Andrew’s part)
 
-ESPN’s public standings endpoint returns every team’s overall, home, and
-road record for a season. Swap this chunk for Andrew’s API code when the
-team merges.
+ESPN’s public standings endpoint gives every team’s overall, home, and
+road record for a season. When the team merges, this chunk gets replaced
+with Andrew’s API code.
 
-What one row is: **one team in one regular season.**
+One row = one team in one season.
 
 ``` r
 get_standings <- function(season) {
@@ -145,22 +144,22 @@ count(standings_raw, season)
 stopifnot(nrow(standings_raw) == 96)
 ```
 
-## Source 3: LLM extraction — JACK
+## Source 3: LLM extraction
 
-The model (`ellmer` + OpenAI `gpt-5.6-luna`, as in class) reads one
-article at a time and fills a fixed schema. Same three rules for both
-datasets:
+The model (`ellmer` with OpenAI’s `gpt-5.6-luna`, like in class) reads
+one article at a time and fills in a fixed schema. It follows three
+rules for both datasets:
 
-- **Team names are restricted to ESPN’s 32 names** (Source 2), so the
-  output joins to the records with no fuzzy matching (“Niners”, “Bolts”,
-  “Houton Texans” all map to one name).
-- **No guessing:** a team the article doesn’t give a number for is left
-  out.
-- **Evidence:** for every row the model copies the exact words it read
-  the number from. In `04` we check that each quote really appears in
-  the article and contains that number.
+- Team names have to be one of ESPN’s 32 names, so the output joins to
+  the records without fuzzy matching (“Niners”, “Bolts”, and even the
+  typo “Houton Texans” all map to the right team).
+- No guessing: if an article doesn’t give a number for a team, that team
+  is left out.
+- Evidence: for every row, the model copies the exact words it got the
+  number from. In `04` I check that each quote is really in the article
+  and contains that number.
 
-What one row is: **one team in one season, as reported by one article.**
+One row = one team in one season, from one article.
 
 ``` r
 team_names <- sort(unique(standings_raw$team))

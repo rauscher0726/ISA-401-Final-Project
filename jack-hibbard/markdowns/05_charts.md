@@ -1,27 +1,25 @@
-05 Charts (Jack’s section: travel vs. Vegas)
+05 Charts
 ================
 
-- [Chart 1 · The hook: same travel, opposite seasons
-  (2022)](#chart-1--the-hook-same-travel-opposite-seasons-2022)
-- [Chart 2 · Who travels the most](#chart-2--who-travels-the-most)
-- [Chart 3 · Raw: more miles, same
-  records](#chart-3--raw-more-miles-same-records)
-- [Chart 4 · Vegas is the fair
-  benchmark](#chart-4--vegas-is-the-fair-benchmark)
-- [Chart 5 · Main finding: travel doesn’t predict beating or missing
-  Vegas](#chart-5--main-finding-travel-doesnt-predict-beating-or-missing-vegas)
-- [Chart 6 · By travel tier](#chart-6--by-travel-tier)
-- [Validation table for the “can we trust it” story
-  point](#validation-table-for-the-can-we-trust-it-story-point)
+- [Chart 1: Same travel, opposite seasons
+  (2022)](#chart-1-same-travel-opposite-seasons-2022)
+- [Chart 2: Who travels the most](#chart-2-who-travels-the-most)
+- [Chart 3: More miles, same records](#chart-3-more-miles-same-records)
+- [Chart 4: Vegas is a fair
+  benchmark](#chart-4-vegas-is-a-fair-benchmark)
+- [Chart 5: Travel doesn’t predict beating or missing
+  Vegas](#chart-5-travel-doesnt-predict-beating-or-missing-vegas)
+- [Chart 6: By travel tier](#chart-6-by-travel-tier)
+- [Validation summary for the
+  dashboard](#validation-summary-for-the-dashboard)
 
-These are the charts for Jack’s part of the storyboard, drawn in R so
-the look and every number can be checked before rebuilding them in
-Tableau (Tableau steps: `tableau-build-sheet.md`). Each chart is saved
-to `figures/` as a PNG.
+These are my charts, drawn in R first so I could check every number
+before building them in Tableau. The finished versions are on [Tableau
+Public](https://public.tableau.com/app/profile/jack.hibbard/viz/jack_travel_vs_vegas_public).
+Each chart is also saved to `figures/`.
 
-Style: white background, one sans font, **one accent color** (blue = the
-8 most-traveled teams that season; everything else gray), a source line
-on every chart, no decoration.
+Blue = the 8 teams that traveled the most that season. Gray = everyone
+else.
 
 ``` r
 final <- read_csv("../data/processed/nfl_team_season_final.csv", show_col_types = FALSE) |>
@@ -46,10 +44,14 @@ theme_jack <- theme_minimal(base_size = 12, base_family = "Helvetica") +
         panel.grid.major = element_line(colour = "#ececec", linewidth = 0.4),
         legend.position = "top", legend.justification = "left", legend.title = element_blank())
 
-save_fig <- function(p, name, w = 9, h = 5.2) ggsave(file.path("../figures", name), p, width = w, height = h, dpi = 200, bg = "white")
+# Save the chart to figures/ and show that same file on the page
+save_fig <- function(p, name, w = 9, h = 5.2) {
+  ggsave(file.path("../figures", name), p, width = w, height = h, dpi = 200, bg = "white")
+  knitr::include_graphics(file.path("../figures", name))
+}
 ```
 
-## Chart 1 · The hook: same travel, opposite seasons (2022)
+## Chart 1: Same travel, opposite seasons (2022)
 
 ``` r
 hook <- final |>
@@ -76,12 +78,12 @@ p1 <- ggplot(hook, aes(y = fct_reorder(label, miles_traveled))) +
        subtitle = "Preseason Vegas win total (open circle) vs. actual wins (blue)",
        x = "Wins", y = NULL, caption = src_line) +
   theme_jack + theme(panel.grid.major.y = element_blank())
-p1; save_fig(p1, "j1_hook_seahawks_broncos.png", h = 3.6)
+save_fig(p1, "chart1_seahawks_vs_broncos.png", h = 3.6)
 ```
 
-![](md-figures/05_charts/chart1-1.png)
+![](../figures/chart1_seahawks_vs_broncos.png)<!-- -->
 
-## Chart 2 · Who travels the most
+## Chart 2: Who travels the most
 
 ``` r
 p2 <- final |>
@@ -97,10 +99,10 @@ p2 <- final |>
        subtitle = "Projected regular-season travel miles by team",
        x = "Miles", y = NULL, caption = src_line) +
   theme_jack + theme(axis.text.y = element_text(size = 6.5), panel.grid.major.y = element_blank())
-p2; save_fig(p2, "j2_miles_by_team.png", w = 10, h = 8)
+save_fig(p2, "chart2_miles_by_team.png", w = 10, h = 8)
 ```
 
-![](md-figures/05_charts/chart2-1.png)
+![](../figures/chart2_miles_by_team.png)<!-- -->
 
 ``` r
 final |> group_by(season) |> summarise(min = min(miles_traveled), max = max(miles_traveled), ratio = round(max / min, 1))
@@ -113,7 +115,7 @@ final |> group_by(season) |> summarise(min = min(miles_traveled), max = max(mile
     ## 2   2023 11942 31600   2.6
     ## 3   2024 10550 26803   2.5
 
-## Chart 3 · Raw: more miles, same records
+## Chart 3: More miles, same records
 
 ``` r
 r_raw <- cor.test(final$miles_vs_avg, final$win_pct)
@@ -129,12 +131,12 @@ p3 <- ggplot(final, aes(miles_vs_avg, win_pct)) +
        subtitle = "Each dot is one team in one season. The trend line is flat.",
        x = "Miles traveled vs. that season's average team (+50% = 50% more miles)", y = "Win % (regular season)", caption = src_line) +
   theme_jack
-p3; save_fig(p3, "j3_raw_miles_vs_win_pct.png")
+save_fig(p3, "chart3_miles_vs_win_pct.png")
 ```
 
-![](md-figures/05_charts/chart3-1.png)
+![](../figures/chart3_miles_vs_win_pct.png)<!-- -->
 
-## Chart 4 · Vegas is the fair benchmark
+## Chart 4: Vegas is a fair benchmark
 
 ``` r
 r_vegas <- cor.test(final$win_total, final$wins_17)
@@ -151,12 +153,12 @@ p4 <- ggplot(final, aes(win_total, wins_17)) +
        subtitle = "Preseason win total vs. actual wins (17-game basis). Dashed line = won exactly what Vegas expected.",
        x = "Vegas preseason win total", y = "Actual wins", caption = src_line) +
   theme_jack
-p4; save_fig(p4, "j4_vegas_vs_actual.png")
+save_fig(p4, "chart4_vegas_vs_actual_wins.png")
 ```
 
-![](md-figures/05_charts/chart4-1.png)
+![](../figures/chart4_vegas_vs_actual_wins.png)<!-- -->
 
-## Chart 5 · Main finding: travel doesn’t predict beating or missing Vegas
+## Chart 5: Travel doesn’t predict beating or missing Vegas
 
 ``` r
 r_main <- cor.test(final$miles_vs_avg, final$wins_vs_vegas)
@@ -179,12 +181,12 @@ p5 <- ggplot(final, aes(miles_vs_avg, wins_vs_vegas)) +
        x = "Miles traveled vs. that season's average team (+50% = 50% more miles)",
        y = "Wins above (+) or below (-) the Vegas win total", caption = src_line) +
   theme_jack
-p5; save_fig(p5, "j5_main_miles_vs_wins_vs_vegas.png")
+save_fig(p5, "chart5_miles_vs_wins_vs_vegas.png")
 ```
 
-![](md-figures/05_charts/chart5-1.png)
+![](../figures/chart5_miles_vs_wins_vs_vegas.png)<!-- -->
 
-## Chart 6 · By travel tier
+## Chart 6: By travel tier
 
 ``` r
 tiers <- final |>
@@ -224,12 +226,12 @@ p6 <- final |>
        subtitle = sprintf("Each dot = one team-season; black tick = tier average. Top 8 vs. bottom 8: p = %.2f, not significant.", p_tier),
        x = "Wins above (+) or below (-) the Vegas win total", y = NULL, caption = src_line) +
   theme_jack + theme(panel.grid.major.y = element_blank(), plot.title = element_text(size = 13.5))
-p6; save_fig(p6, "j6_tiers_wins_vs_vegas.png")
+save_fig(p6, "chart6_travel_tiers.png")
 ```
 
-![](md-figures/05_charts/chart6-1.png)
+![](../figures/chart6_travel_tiers.png)<!-- -->
 
-## Validation table for the “can we trust it” story point
+## Validation summary for the dashboard
 
 ``` r
 checks <- tribble(

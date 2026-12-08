@@ -1,17 +1,16 @@
-# Keys and secrets: never commit these
+# API key: never commit
 .Renviron
 
-# Full text of the scraped news articles: recreated by markdowns/01_acquire.Rmd, not republished here
+# Full article text: 01_acquire.Rmd downloads it again
 data/raw/articles_text.rds
 
-# R and RStudio
+# Knitted HTML: on GitHub, read the .md files instead
+*.html
+
+# R, RStudio, and OS files
 .Rproj.user/
 .Rhistory
 .RData
-.Ruserdata
-
-# Knitted output and OS files
 *_cache/
 *_files/
 .DS_Store
-Thumbs.db
