@@ -39,9 +39,9 @@ and of their `business_intelligence` README with skills they used in this projec
 
 ## The Question
 
-[The research question or business problem, in one or two sentences.]
+[How do NFL teams play at home vs when they are away and does the distance of the game matter.]
 
-[Why it matters, and what makes it interesting or new compared with analyzing an existing dataset.]
+[We think it will be interesting because we all like watching Football and want to know if my team has a worse chance of winning if they have to travel across the country]
 
 ## Data Sources
 
@@ -51,7 +51,7 @@ LLM extraction from text).
 | Source | Link | Method | One row is | Code |
 |---|---|---|---|---|
 | [name] | [url] | [web scraping / API / LLM extraction] | [one listing on one date] | `markdowns/01_acquire.Rmd` |
-| [name] | [url] | [ ] | [ ] | [ ] |
+| [Evan Ticar] | [https://github.com/nflverse/nfldata] [https://github.com/nflverse/nflverse-data/releases/tag/stats_player]| [ ] | [ ] | [ ] |
 | [name] | [url] | [ ] | [ ] | [ ] |
 
 ## Pipeline
