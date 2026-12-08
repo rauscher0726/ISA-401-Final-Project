@@ -36,7 +36,7 @@ LLM extraction from text).
 | Source | Link | Method | One row is | Code |
 |---|---|---|---|---|
 | [name] | [url] | [web scraping / API / LLM extraction] | [one listing on one date] | `markdowns/01_acquire.Rmd` |
-| [Evan Ticar] | [https://github.com/nflverse/nfldata] [https://github.com/nflverse/nflverse-data/releases/tag/stats_player]| [ Web Scraping] | [ ] | [ ] |
+| [name] | [https://github.com/nflverse/nfldata] [https://github.com/nflverse/nflverse-data/releases/tag/stats_player]| [ Web Scraping] | [ ] | [ ] |
 | [name] | [url] | [ ] | [ ] | [ ] |
 
 ## Pipeline
