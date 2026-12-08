@@ -1,0 +1,17 @@
+# Keys and secrets: never commit these
+.Renviron
+
+# Full text of the scraped news articles: recreated by markdowns/01_acquire.Rmd, not republished here
+data/raw/articles_text.rds
+
+# R and RStudio
+.Rproj.user/
+.Rhistory
+.RData
+.Ruserdata
+
+# Knitted output and OS files
+*_cache/
+*_files/
+.DS_Store
+Thumbs.db
