@@ -10,6 +10,54 @@ to win? Raw records mix travel up with team quality (the West Coast teams that f
 often good teams). Comparing each team to its preseason win total takes team quality out, because
 the betting market already priced it in.
 
+## Start here
+
+**What this is:** Jack's part of the project. An LLM reads 12 news articles and pulls out each
+team's projected travel miles and preseason Vegas win total for 2022–2024. That's joined to team
+records (96 team-seasons), every LLM number is checked, and then: did the teams that travel the
+most fall short of Vegas?
+
+**Answer: no.** Travel doesn't predict beating or missing the Vegas win total (r = −0.01, p = 0.89).
+The 8 most-traveled teams each year beat their win total 54% of the time; the 8 least-traveled,
+38% (difference not significant, p = 0.34).
+
+**Reading this on GitHub? Open the `.md` files.** They show the code, its output, and the charts.
+The `.html` files are the same thing for a browser: GitHub only shows their raw code, so download
+one first to view it.
+
+| Looking for… | Open |
+|---|---|
+| The code with its output | [`markdowns/01_acquire.md`](markdowns/01_acquire.md) → [`02_clean.md`](markdowns/02_clean.md) → [`03_merge.md`](markdowns/03_merge.md) → [`04_validate.md`](markdowns/04_validate.md) |
+| How the LLM is set up (prompt and schema) | [`01_acquire.md`](markdowns/01_acquire.md), section "Source 3" |
+| Proof the LLM numbers are right | [`04_validate.md`](markdowns/04_validate.md): "Validation table" and "Planted-error test" |
+| The main results (correlations, regression, tiers) | [`04_validate.md`](markdowns/04_validate.md), section "Results" |
+| The final dataset | [`data/processed/nfl_team_season_final.csv`](data/processed/nfl_team_season_final.csv) (one row = one team in one season) |
+| The data Tableau uses | [`data/processed/tableau_nfl_travel_vegas.csv`](data/processed/tableau_nfl_travel_vegas.csv) |
+| The finished charts and dashboards | [Tableau Public](https://public.tableau.com/app/profile/jack.hibbard/viz/jack_travel_vs_vegas_public) |
+| Quick chart previews made in R | [`figures/`](figures/) (drawn by [`05_charts.md`](markdowns/05_charts.md); `markdowns/md-figures/` only holds the images the `.md` pages display) |
+| Text to paste into the team README | The sections below follow the team README's headings |
+| How to run it yourself | [How to Reproduce](#how-to-reproduce) (no API key needed) |
+
+**What each data file is**
+
+| File | What's in it |
+|---|---|
+| `data/raw/articles_index.csv` | The 12 articles: outlet, season, URL |
+| `data/raw/llm_*_extracted.csv` | Exactly what the LLM returned, one row per team per article |
+| `data/raw/standings_raw.csv` | Team records from the ESPN API |
+| `data/processed/nfl_team_season_final.csv` | **The final dataset** (96 rows × 49 columns) |
+| `data/processed/tableau_*.csv` | Slim copies for Tableau (readable column names; the "can we trust it" table) |
+| `data/processed/travel_clean.csv`, `win_totals_clean.csv`, `standings_clean.csv` | Each source cleaned, before the merge |
+| `data/processed/travel_all_articles.csv`, `win_totals_all_articles.csv` | LLM output from every article, including the second outlets used for checking |
+| `data/processed/validation_table.csv` | The 17 validation rules and how many rows break each |
+| `data/processed/source_disagreements.csv` | Rows where two articles gave different numbers |
+| `data/processed/results_*.csv` | Correlations, regression, sensitivity check, travel-tier averages |
+
+**Terms used below:** *primary / second outlet* = the article we use vs. another article we only
+use to check it. *Win total* = the sportsbook's preseason over/under on a team's wins.
+*Wins vs. Vegas* = actual wins (scaled to 17 games) minus the win total. Columns starting `wt_` are
+about win totals; `alt_` columns are the second outlet's numbers.
+
 ## What's Jack's and what's a stand-in
 
 | Part | Whose | Notes |
