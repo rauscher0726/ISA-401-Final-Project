@@ -7,7 +7,7 @@ ISA 401 Final Project, Fall 2026, Team 2, Section A
 | Item | Link |
 |---|---|
 | Dashboard (Tableau Public or Power BI) | https://public.tableau.com/app/profile/evan.ticar/viz/ISA401ProjectNFLData/Story1 |
-| Recorded technical presentation (YouTube, unlisted) | [link] |
+| Recorded technical presentation (YouTube, unlisted) | https://youtu.be/-Hk9XrFOcEI |
 | This repository | https://github.com/rauscher0726/ISA-401-Final-Project/blob/main/README.md |
 
 ## Team
