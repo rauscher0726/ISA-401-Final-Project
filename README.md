@@ -18,10 +18,6 @@ ISA 401 Final Project, Fall 2026, Team 2, Section A
 | Evan Ticar | Web scraping data visuals where I built 3 visuals and made the Tableau project | [ https://github.com/evanticar/business_intelligence/blob/main/Data/ISA%20401%20Final%20Project] |
 | Jack Hibbard | The LLM extraction section. I scraped 12 news articles in R, used an LLM to pull each team's projected travel miles and preseason Vegas win total into a table, checked every number against its article, merged it with ESPN records into one row per team per season (96 rows), and built the travel vs. Vegas analysis and charts. | [ https://github.com/JackHibb/business_intelligence/tree/main/ISA%20401%20Final%20Project] |
 
-Each member adds this project to their own portfolio site, in their own words, with a link
-back to this repository and the dashboard, and updates the Skills section of their portfolio
-and of their `business_intelligence` README with skills they used in this project.
-
 ## The Question
 
 How do NFL teams play at home vs when they are away and does the distance of the game matter.
