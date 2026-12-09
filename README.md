@@ -24,9 +24,9 @@ and of their `business_intelligence` README with skills they used in this projec
 
 ## The Question
 
-[How do NFL teams play at home vs when they are away and does the distance of the game matter.]
+How do NFL teams play at home vs when they are away and does the distance of the game matter.
 
-[We think it will be interesting because we all like watching Football and want to know if my team has a worse chance of winning if they have to travel across the country]
+We choose this question because we thought that it would be interesting because we all like watching Football and we wanted to know if our teams have a worse chance of winning if they have to travel a further distance.
 
 ## Data Sources
 
