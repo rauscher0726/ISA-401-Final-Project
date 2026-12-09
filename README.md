@@ -36,7 +36,7 @@ LLM extraction from text).
 | Source | Link | Method | One row is | Code |
 |---|---|---|---|---|
 | [API Sports & OpenCage] | [https://dashboard.api-football.com/ & https://opencagedata.com/dashboard] | API | [one listing on one date] | `markdowns/01_acquire.Rmd` |
-| [name] | [https://github.com/nflverse/nfldata] [https://github.com/nflverse/nflverse-data/releases/tag/stats_player]| [ Web Scraping] | [ ] | [ ] |
+| Nfl Data and Player Summary Stats | [https://github.com/nflverse/nfldata] [https://github.com/nflverse/nflverse-data/releases/tag/stats_player]| [ Web Scraping] | [ ] | [ ] |
 | [name] | [url] | [ LLM extraction ] | [ ] | [ ] |
 
 ## Pipeline
