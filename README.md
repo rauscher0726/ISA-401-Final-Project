@@ -31,7 +31,7 @@ LLM extraction from text).
 
 | Source | Link | Method | One row is | Code |
 |---|---|---|---|---|
-| [API Sports & OpenCage] | [https://dashboard.api-football.com/ & https://opencagedata.com/dashboard] | API | [one listing on one date] | `markdowns/01_acquire.Rmd` |
+| [API Sports & OpenCage] | [https://dashboard.api-football.com/ & https://opencagedata.com/dashboard] | API | One NFL game (API-Sports); one city (OpenCage) | ISA 401 Final Project R Code.Rmd |
 | Nfl Data and Player Summary Stats | [https://github.com/nflverse/nfldata] [https://github.com/nflverse/nflverse-data/releases/tag/stats_player]| [ Web Scraping] | [WR Rec Yards and Miles Traveled] | [Evan Ticar R Markdown ] |
 | News articles: projected travel miles and preseason Vegas win totals, 2022-2024 (12 articles, listed below) | See the list below | Web scraping + LLM extraction | one team in one season | `jack-hibbard/markdowns/01_acquire.Rmd` |
 
