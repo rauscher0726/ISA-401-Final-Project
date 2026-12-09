@@ -14,7 +14,7 @@ ISA 401 Final Project, Fall 2026, Team 2, Section A
 
 | Member | What I built | Portfolio project entry |
 |---|---|---|
-| Andrew Rauscher | The API section as well as three visuals | [https://USERNAME.github.io/portfolio/#...] |
+| Andrew Rauscher | The API section as well as three visuals | [[https://USERNAME.github.io/portfolio/#...]](https://github.com/rauscher0726/business_intelligence) |
 | Evan Ticar | Web scraping data visuals where I built 3 visuals and made the Tableau project | [ https://github.com/evanticar/business_intelligence/blob/main/Data/ISA%20401%20Final%20Project] |
 | Jack Hibbard | The LLM extraction section. I scraped 12 news articles in R, used an LLM to pull each team's projected travel miles and preseason Vegas win total into a table, checked every number against its article, merged it with ESPN records into one row per team per season (96 rows), and built the travel vs. Vegas analysis and charts. | [jack-hibbard/](jack-hibbard/) · [Tableau Public](https://public.tableau.com/app/profile/jack.hibbard/viz/jack_travel_vs_vegas_public) |
 
